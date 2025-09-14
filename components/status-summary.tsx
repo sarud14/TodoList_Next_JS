@@ -1,11 +1,13 @@
-import SummararyCard from './summary-card';
+import { countTodosByStatus } from "@/libs/data";
+import SummaryCard from "./summary-card";
 
-export default function StatusSummary() {
+export default async function StatusSummary() {
+  const { completed, pending } = await countTodosByStatus();
   return (
     <>
-      <SummararyCard title="Total" amount={10} />
-      <SummararyCard title="Completed" amount={6} />
-      <SummararyCard title="Pending" amount={4} />
+      <SummaryCard title="Total" amount={completed + pending} />
+      <SummaryCard title="Completed" amount={completed} />
+      <SummaryCard title="Pending" amount={pending} />
     </>
   );
 }

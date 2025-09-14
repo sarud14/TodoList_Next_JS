@@ -1,9 +1,12 @@
+
+
 type SummaryCardProps = {
   title: string;
   amount: number;
 };
 
-export default function SummararyCard({ title, amount }: SummaryCardProps) {
+export default async function SummaryCard({ title, amount }: SummaryCardProps) {
+  
   return (
     <div className="bg-white rounded-2xl px-10 py-8">
       <div className="flex flex-col gap-4">
